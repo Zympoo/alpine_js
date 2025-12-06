@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ met collapse</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="p-4">
+    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8" x-data="{ 
+        index: 0,
+        slides: [
+          { text: '“Fantastische service, enorm gebruiksvriendelijke tool.”', author: 'Sarah, marketeer' },
+          { text: '“We besparen wekelijks uren dankzij deze automatisaties.”', author: 'Tom, zaakvoerder' },
+          { text: '“Perfecte match met onze bestaande workflow.”', author: 'Lisa, projectmanager' }
+        ],
+        next() { this.index = (this.index + 1) % this.slides.length },
+        prev() { this.index = (this.index - 1 + this.slides.length) % this.slides.length }
+    }">
+        <div class="min-h-[120px]">
+            <template x-for="(slide, i) in slides" :key="i">
+                <div x-show="index === i">
+                    <p class="text-lg text-slate-800" x-text="slide.text"></p>
+                    <p class="mt-4 text-sm text-slate-500" x-text="slide.author"></p>
+                </div>
+            </template>
+        </div>
+        <div class="mt-6 flex items-center justify-between">
+            <button class="px-3 py-1 text-sm rounded-lg border border-slate-3000" @click="prev()">
+                Vorige
+            </button>
+            <div class="flex items-center gap-2">
+                <template x-for="(slide, i) in slides" :key="i">
+                    <button class="h-2 w-2 rounded-full" :class="index === i ? 'bg-indigo-500' : 'bg-slate-300'"
+                        @click="index = i"></button>
+                </template>
+            </div>
+            <button class="px-3 py-1 text-sm rounded-lg border border-slate-300" @click="next()">
+                Volgende
+            </button>
+        </div>
+    </div>
+</body>
+
+</html>

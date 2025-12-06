@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ met collapse</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div x-data="{ formule: '' }" class="max-w-xl mx-auto space-y-3">
+        <div class="border border-slate-200 rounded-lg p-4 cursor-pointer flex justify-between" @click="formule = 'Basic'"
+             :class="formule === 'Basic' ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200'">
+            <div>
+                <p class="font-medium text-slate-900">Basic</p>
+                <p class="text-sm text-slate-600">Voor starters</p>
+            </div>
+            <p class="text-sm text-slate-500">€9 / maand</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 cursor-pointer flex justify-between" @click="formule = 'Pro'"
+             :class="formule === 'Pro' ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200'">
+            <div>
+                <p class="font-medium text-slate-900">Pro</p>
+                <p class="text-sm text-slate-600">Voor freelancers</p>
+            </div>
+            <p class="text-sm text-slate-500">€19 / maand</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 cursor-pointer flex justify-between" @click="formule = 'Team'"
+             :class="formule === 'Team' ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200'">
+            <div>
+                <p class="font-medium text-slate-900">Team</p>
+                <p class="text-sm text-slate-600">Voor kleine teams</p>
+            </div>
+            <p class="text-sm text-slate-500">€39 / maand</p>
+        </div>
+        <p class="text-sm text-slate-700">
+            Gekozen formule: <span class="font-medium" x-text="formule">–</span>
+        </p>
+    </div>
+</body>
+
+</html>

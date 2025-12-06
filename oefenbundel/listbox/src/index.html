@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ met collapse</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="p-4">
+    <div x-data="{ status: 'Open', open: false }" class="max-w-xs">
+        <label class="block text-sm font-medium text-slate-700 mb-1">
+            Status
+        </label>
+        <button @click="open = !open" class="w-full flex items-center justify-between px-3 py-2 border border-slate-300 rounded-lg bg-white text-sm">
+            <span x-text="status"></span>
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+        </button>
+        <ul x-show="open" class="mt-1 border border-slate-200 rounded-lg bg-white shadow-lg textsm">
+            <li class="px-3 py-2 hover:bg-slate-100 cursor-pointer" :class="status === 'Open' ? 'bg-indigo-300' : 'bg-white'" @click="status='Open'">Open</li>
+            <li class="px-3 py-2 hover:bg-slate-100 cursor-pointer" :class="status === 'In Behandeling' ? 'bg-indigo-300' : 'bg-white'" @click="status='In Behandeling'">In behandeling</li>
+            <li class="px-3 py-2 hover:bg-slate-100 cursor-pointer" :class="status === 'Afgerond' ? 'bg-indigo-300' : 'bg-white'" @click="status='Afgerond'">Afgerond</li>
+        </ul>
+    </div>
+</body>
+
+</html>
