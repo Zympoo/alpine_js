@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ met collapse</title>
+    <!-- Eerst de Collapse‑plug‑in, daarna de Alpine core -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-4">
+<div x-data="{ open: 1 }" class="max-w-xl mx-auto space-y-3">
+    <div class="border border-slate-200 rounded-lg">
+        <button class="w-full flex items-center justify-between px-4 py-3 text-left"
+                @click="open = open === 1 ? null : 1"
+        >
+        <span class="font-medium text-slate-900">Wat is jullie
+        terugbetalingsbeleid?</span>
+            <svg :class="open === 1 ? 'rotate-180' : 'rotate-0'" class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor"
+                 viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 9l-7 7-7-7"/>
+            </svg>
+        </button>
+        <div x-show="open === 1" x-collapse class="px-4 pb-4 text-sm text-slate-600">
+            Antwoord tekst...
+        </div>
+    </div>
+    <div class="border border-slate-200 rounded-lg">
+        <button class="w-full flex items-center justify-between px-4 py-3 text-left"
+                @click="open = open === 2 ? null : 2"
+        >
+        <span class="font-medium text-slate-900">Hoe snel wordt er
+        geleverd?</span>
+            <svg :class="open === 2 ? 'rotate-180' : 'rotate-0'" class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor"
+                 viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 9l-7 7-7-7"/>
+            </svg>
+        </button>
+        <div x-show="open === 2" x-collapse class="px-4 pb-4 text-sm text-slate-600">
+            Antwoord tekst...
+        </div>
+    </div>
+    <div class="border border-slate-200 rounded-lg">
+        <button class="w-full flex items-center justify-between px-4 py-3 text-left"
+                @click="open = open === 3 ? null : 3"
+        >
+        <span class="font-medium text-slate-900">Bieden jullie
+        ondersteuning?</span>
+            <svg :class="open === 3 ? 'rotate-180' : 'rotate-0'" class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor"
+                 viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 9l-7 7-7-7"/>
+            </svg>
+        </button>
+        <div x-show="open === 3" x-collapse class="px-4 pb-4 text-sm text-slate-600">
+            Antwoord tekst...
+        </div>
+    </div>
+</div>
+</body>
+</html>

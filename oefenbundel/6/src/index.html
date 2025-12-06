@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ met collapse</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+<div x-data="{ dark: false }"
+     :class="dark ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-900'"
+     class="min-h-screen flex items-center justify-center transition-colors">
+    <div class="flex items-center gap-3">
+        <span class="text-sm font-medium">Licht</span>
+        <button @click="dark = !dark" :class="dark ? 'bg-indigo-500' : 'bg-slate-300'" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors">
+        <span class="inline-block h-5 w-5 rounded-full bg-white shadow transform transition-transform"
+              :class="dark ? 'translate-x-5' : 'translate-x-1'"></span>
+        </button>
+        <span class="text-sm font-medium">Donker</span>
+    </div>
+</div>
+</body>
+</html>

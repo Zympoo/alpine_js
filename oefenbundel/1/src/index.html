@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Voorwaardelijke weergave</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/anchor@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-4">
+<div x-data="{ open: false }" class="relative inline-block text-left">
+    <button
+            x-ref="trigger"
+            @click="open = !open"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 bg-slate-800 text-white
+                   text-sm font-medium rounded-lg shadow hover:bg-slate-700"
+    >
+        Account
+        <svg :class="open ? 'rotate-180' : 'rotate-0'" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+    </button>
+    <div
+            x-show="open" x-collapse x-anchor.bottom-start="$refs.trigger" @keydown.escape.window="open = false" @click.outside="open = false"
+            class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg ring-1
+            ring-black/5 py-1 text-sm text-slate-700"
+
+    >
+        <a href="#" class="block px-4 py-2 hover:bg-slate-100">Profiel</a>
+        <a href="#" class="block px-4 py-2 hover:bg-slate-100">Instellingen</a>
+        <div class="border-t my-1"></div>
+        <button class="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50">
+            Afmelden
+        </button>
+    </div>
+</div>
+</body>
+</html>

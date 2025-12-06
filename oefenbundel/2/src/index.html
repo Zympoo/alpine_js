@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Voorwaardelijke weergave</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-4">
+<div id="modal-root"></div>
+
+<div x-data="{ open: false }">
+    <div class="flex items-center justify-center py-16" @click="open=true">
+        <button
+                class="px-4 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-500"
+        >
+            Open modal
+        </button>
+    </div>
+    <div x-show="open" x-transition.opacity role="dialog" aria-modal="true" class="fixed inset-0 flex items-center justify-center bg-black/40"
+         @keydown.escape.window="open = false">
+        <div
+                class="bg-white rounded-xl shadow-xl max-w-md w-full p-6"
+                x-show="open" x-transition.scale
+                @click.outside="open = false"
+        >
+            <h2 class="text-lg font-semibold text-slate-900 mb-2">Bevestig actie</h2>
+            <p class="text-sm text-slate-600 mb-4">
+                Weet je zeker dat je dit item wilt verwijderen?
+            </p>
+            <div class="flex justify-end gap-2">
+                <button class="px-3 py-2 text-sm rounded-lg border border-slate-200"
+                        @click="open=false">
+                    Annuleren
+                </button>
+                <button class="px-3 py-2 text-sm rounded-lg bg-red-600 text-white">
+                    Verwijderen
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ met collapse</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-4">
+<div x-data="{
+        notifications: [],
+        add(message) {
+          const id = Date.now()
+          this.notifications.push({ id, message })
+          setTimeout(() => {
+            this.notifications = this.notifications.filter(n => n.id !== id)
+          }, 3000)
+        }
+     }"
+     class="p-6">
+
+    <button
+            class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm shadow hover:bg-emerald-500"
+            @click="add('Je wijziging werd opgeslagen.')"
+    >
+        Toon notificatie
+    </button>
+
+    <div class="fixed top-4 right-4 space-y-3">
+        <template x-for="note in notifications" :key="note.id">
+            <div
+                    x-transition
+                    class="flex items-start gap-3 bg-white rounded-lg shadow-lg px-4 py-3 border border-emerald-100"
+            >
+                <div class="mt-1 h-2 w-2 rounded-full bg-emerald-500"></div>
+                <div class="text-sm text-slate-700">
+                    <p class="font-medium text-slate-900">Succes!</p>
+                    <p x-text="note.message"></p>
+                </div>
+                <button class="text-slate-400 hover:text-slate-600"
+                        @click="notifications = notifications.filter(n => n.id !== note.id)">
+                    ✕
+                </button>
+            </div>
+        </template>
+    </div>
+</div>
+</body>
+</html>

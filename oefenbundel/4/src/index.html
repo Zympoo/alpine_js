@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ met collapse</title>
+    <!-- Eerst de Collapse‑plug‑in, daarna de Alpine core -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-4">
+<div x-data="{ activeTab: 1 }" class="max-w-3xl mx-auto">
+    <div class="flex border-b border-slate-200">
+        <button @click="activeTab = activeTab === 1 ? null : 1" class="px-4 py-2 text-sm font-medium text-slate-600"
+                :class="activeTab === 1 ? 'text-indigo-600 border-b-2 border-indigo-600'
+                                        : 'text-slate-600'"
+        >
+            Overzicht
+        </button>
+        <button @click="activeTab = activeTab === 2 ? null : 2" class="px-4 py-2 text-sm font-medium text-slate-600"
+                :class="activeTab === 2 ? 'text-indigo-600 border-b-2 border-indigo-600'
+                                        : 'text-slate-600'"
+        >
+            Details
+        </button>
+        <button @click="activeTab = activeTab === 3 ? null : 3" class="px-4 py-2 text-sm font-medium text-slate-600"
+                :class="activeTab === 3 ? 'text-indigo-600 border-b-2 border-indigo-600'
+                                        : 'text-slate-600'"
+        >
+            Reviews
+        </button>
+    </div>
+    <div class="pt-4 text-sm text-slate-700">
+        <!-- Overzicht -->
+        <div x-show="activeTab === 1">
+            Overzicht inhoud…
+        </div>
+        <!-- Details -->
+        <div x-show="activeTab === 2">
+            Details inhoud…
+        </div>
+        <!-- Reviews -->
+        <div x-show="activeTab === 3">
+            Reviews inhoud…
+        </div>
+    </div>
+</div>
+</body>
+</html>

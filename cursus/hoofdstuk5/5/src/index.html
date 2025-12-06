@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ met collapse</title>
+    <!-- Eerst de Collapse‑plug‑in, daarna de Alpine core -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+<div x-data="{ open: false }" class="card p-3">
+    <button class="btn btn-link text-decoration-none" @click="open = !open">
+        Wat is de levertijd?
+    </button>
+    <div x-show="open" x-collapse class="mt-2">
+        <p>Onze levertijd bedraagt 3–5 werkdagen, afhankelijk van je locatie.</p>
+    </div>
+</div>
+</body>
+</html>
